@@ -4,11 +4,7 @@
 
 <br/>
 
-![Version](https://shields.io)
-![License](https://shields.io)
-![TypeScript](https://shields.io)
-![React](https://shields.io)
-![Node.js](https://shields.io)
+<img src="./docs/assets/b-ver.svg" alt="v1.0.0" />&nbsp;<img src="./docs/assets/b-lic.svg" alt="MIT" />&nbsp;<img src="./docs/assets/b-ts.svg" alt="TypeScript" />&nbsp;<img src="./docs/assets/b-react.svg" alt="React" />&nbsp;<img src="./docs/assets/b-api.svg" alt="API" />
 
 </div>
 
@@ -90,4 +86,5 @@
 <div align="center">
   <sub>Licensed under the <a href="./LICENSE">MIT License</a> â€¢ Developed by <a href="https://github.com">Muhammad Adil Khan</a></sub>
 </div>
+
 
