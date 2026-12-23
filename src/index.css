@@ -1,0 +1,166 @@
+@import '@fontsource-variable/orbitron';
+@import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource/electrolize/400.css';
+@import '@xyflow/react/dist/style.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Theme tokens ─────────────────────────────────────────── */
+:root { color-scheme: dark; --accent: 0 240 255; --accent-2: 46 134 255; }
+:root[data-accent='matrix'] { --accent: 0 255 157; --accent-2: 0 240 255; }
+:root[data-grid='off'] .hud-grid,
+:root[data-grid='off'] .grid-bg { background-image: none; }
+:root[data-motion='reduced'] *, :root[data-motion='reduced'] *::before, :root[data-motion='reduced'] *::after {
+  animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important;
+}
+:root[data-density='compact'] .data-row td { padding-top: 6px; padding-bottom: 6px; }
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: #030712;
+  color: #e6faff;
+  font-family: 'JetBrains Mono Variable', 'Share Tech Mono', ui-monospace, monospace;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: rgba(0, 240, 255, 0.3); color: #fff; }
+.tnum { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; }
+
+@layer components {
+  /* HUD framework panel: translucent navy glass with cut corners and neon edge */
+  .panel {
+    --hud-cut: 14px;
+    --hud-edge: rgba(0, 240, 255, 0.75);
+    @apply relative border border-line shadow-panel backdrop-blur-[6px];
+    background: linear-gradient(180deg, rgba(10, 25, 47, 0.72), rgba(7, 16, 31, 0.6));
+    clip-path: polygon(0 0, calc(100% - var(--hud-cut)) 0, 100% var(--hud-cut), 100% 100%, var(--hud-cut) 100%, 0 calc(100% - var(--hud-cut)));
+  }
+  /* diagonal edge lines on the two cut corners */
+  .panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(to top right, transparent calc(50% - 0.6px), var(--hud-edge) 50%, transparent calc(50% + 0.6px)) top right / var(--hud-cut) var(--hud-cut) no-repeat,
+      linear-gradient(to top right, transparent calc(50% - 0.6px), var(--hud-edge) 50%, transparent calc(50% + 0.6px)) bottom left / var(--hud-cut) var(--hud-cut) no-repeat;
+  }
+  /* bright L-brackets on the two square corners */
+  .panel::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--hud-edge), var(--hud-edge)) top left / 16px 2px no-repeat,
+      linear-gradient(var(--hud-edge), var(--hud-edge)) top left / 2px 16px no-repeat,
+      linear-gradient(var(--hud-edge), var(--hud-edge)) bottom right / 16px 2px no-repeat,
+      linear-gradient(var(--hud-edge), var(--hud-edge)) bottom right / 2px 16px no-repeat;
+    filter: drop-shadow(0 0 3px rgba(0, 240, 255, 0.8));
+  }
+  .hud-cut {
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+  }
+  .label {
+    @apply text-[10.5px] font-medium uppercase tracking-[0.14em] text-ink-2;
+  }
+  .page-title {
+    @apply font-display text-[22px] font-semibold uppercase leading-tight tracking-[0.15em] text-ink;
+    text-shadow: 0 0 18px rgba(0, 240, 255, 0.5);
+  }
+  .neon-text { text-shadow: 0 0 14px rgba(0, 240, 255, 0.55); }
+  .field {
+    @apply h-9 w-full rounded-sm border border-line bg-bg/70 px-3 text-[12.5px] text-ink placeholder:text-ink-3 outline-none transition focus:border-accent/70 focus:shadow-[0_0_12px_-2px_rgba(0,240,255,0.45)];
+  }
+  .btn {
+    @apply inline-flex h-9 items-center justify-center gap-2 rounded-sm border border-accent/35 bg-accent/[0.06] px-4 text-[11.5px] font-medium uppercase tracking-[0.12em] text-accent transition hover:border-accent/80 hover:bg-accent/15 hover:shadow-[0_0_14px_-2px_rgba(0,240,255,0.55)] disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/80;
+  }
+  .btn-primary {
+    @apply inline-flex h-9 items-center justify-center gap-2 rounded-sm border border-accent bg-accent px-4 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-bg shadow-neon transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg;
+  }
+  .chip {
+    @apply inline-flex h-8 items-center gap-1.5 rounded-sm border border-line bg-surface/70 px-3 text-[11px] uppercase tracking-[0.1em] text-ink-2 transition hover:border-accent/50 hover:text-accent;
+  }
+  .grid-bg {
+    background-image: radial-gradient(rgba(0, 240, 255, 0.18) 1px, transparent 1.2px);
+    background-size: 16px 16px;
+  }
+  .hero-glow {
+    background:
+      radial-gradient(70% 55% at 55% 105%, rgba(0, 240, 255, 0.2), transparent 70%),
+      radial-gradient(45% 45% at 15% 0%, rgba(0, 102, 255, 0.14), transparent 70%);
+  }
+}
+
+/* ── HUD environment layers ───────────────────────────────── */
+.hud-grid {
+  background-image:
+    linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 35%, #000 25%, transparent 85%);
+  mask-image: radial-gradient(ellipse at 50% 35%, #000 25%, transparent 85%);
+}
+.scanlines {
+  background: repeating-linear-gradient(0deg, rgba(0, 240, 255, 0.035) 0, rgba(0, 240, 255, 0.035) 1px, transparent 1px, transparent 3px);
+}
+.scan-beam {
+  height: 160px;
+  background: linear-gradient(180deg, transparent, rgba(0, 240, 255, 0.07), transparent);
+}
+.holo-spin { transform-origin: 50px 50px; animation: holo-spin 22s linear infinite; }
+.holo-spin-rev { transform-origin: 50px 50px; animation: holo-spin-rev 34s linear infinite; }
+
+/* Alert pulse for vulnerable / compromised nodes (colour comes from --node-c) */
+@keyframes alert-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--node-c) 55%, transparent), 0 0 12px -2px color-mix(in srgb, var(--node-c) 55%, transparent); }
+  50% { box-shadow: 0 0 0 8px transparent, 0 0 24px 2px color-mix(in srgb, var(--node-c) 65%, transparent); }
+}
+.node-alert { animation: alert-pulse 1.8s ease-in-out infinite; }
+
+/* Target reticle: four corner brackets in currentColor */
+.reticle {
+  position: absolute;
+  inset: -6px;
+  pointer-events: none;
+  background:
+    linear-gradient(currentColor, currentColor) top left / 10px 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) top left / 1.5px 10px no-repeat,
+    linear-gradient(currentColor, currentColor) top right / 10px 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) top right / 1.5px 10px no-repeat,
+    linear-gradient(currentColor, currentColor) bottom left / 10px 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) bottom left / 1.5px 10px no-repeat,
+    linear-gradient(currentColor, currentColor) bottom right / 10px 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) bottom right / 1.5px 10px no-repeat;
+  filter: drop-shadow(0 0 4px currentColor);
+}
+
+/* scrollbars */
+* { scrollbar-width: thin; scrollbar-color: rgba(0, 240, 255, 0.3) transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: rgba(0, 240, 255, 0.28); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0, 240, 255, 0.5); }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* react flow theming */
+.react-flow { background: transparent; }
+.react-flow__attribution { display: none; }
+.react-flow__controls { box-shadow: none; border: 1px solid rgba(0, 240, 255, 0.3); border-radius: 2px; overflow: hidden; }
+.react-flow__controls-button { background: #0a1628; border-bottom: 1px solid rgba(0, 240, 255, 0.16); fill: #8fb3c7; width: 30px; height: 30px; }
+.react-flow__controls-button:hover { background: #0f2036; fill: #00f0ff; }
+.react-flow__minimap { background: #030712; border: 1px solid rgba(0, 240, 255, 0.3); border-radius: 2px; }
+.react-flow__handle { opacity: 0; pointer-events: none; }
+.react-flow__edge-path { stroke-linecap: round; }
+@keyframes dash { to { stroke-dashoffset: -24; } }
+.edge-flow { stroke-dasharray: 6 6; animation: dash 1.2s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .edge-flow, .node-alert, .holo-spin, .holo-spin-rev, .scan-beam { animation: none; } }
+
+@keyframes shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+.skeleton {
+  background: linear-gradient(90deg, #0a1628 25%, #123050 37%, #0a1628 63%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: 2px;
+}
