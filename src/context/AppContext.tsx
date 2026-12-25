@@ -27,7 +27,7 @@ export const DEFAULT_SETTINGS: Settings = {
   reducedMotion: false,
   gridTexture: true,
   environment: 'Lab',
-  displayName: 'A. Naseer',
+  displayName: 'Muhammad Adil Khan',
   email: 'analyst@vanos.local',
   role: 'Security Analyst',
   scanTimeout: 30,
