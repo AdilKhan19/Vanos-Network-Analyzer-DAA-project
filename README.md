@@ -9,7 +9,7 @@
 </div>
 
 
-| **[`Vanos-Network-Analyzer`](https://github.com)** | DAA & SecOps | Graph-based network vulnerability scanner & cyber defense analyzer • [**Live Demo**](https://vercel.app) |
+DAA & SecOps | Graph-based network vulnerability scanner & cyber defense analyzer • [**Live Demo**](https://vanos-network-analyzer-daa-project.vercel.app/) |
 
 ---
 
